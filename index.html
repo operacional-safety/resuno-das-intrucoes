@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apresentação Interativa - SAFETY PARK</title>
+    <!-- Adicionando a biblioteca de ícones Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* Estilos Gerais */
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f0f2f5; /* Cinza claro de fundo */
+            color: #333333;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* Container Principal */
+        .presentation-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            border-radius: 15px;
+            overflow: hidden;
+            border-top: 10px solid #e53935; /* Vermelho Safety Park */
+        }
+
+        /* Cabeçalho */
+        header {
+            background-color: #212121;
+            color: #ffffff;
+            padding: 20px 40px;
+            text-align: center;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.2em;
+        }
+
+        /* Abas de Navegação */
+        .nav-tabs {
+            display: flex;
+            background-color: #333;
+        }
+        .tab-button {
+            flex-grow: 1;
+            padding: 15px 20px;
+            cursor: pointer;
+            background-color: #333;
+            color: #fff;
+            border: none;
+            font-size: 1.1em;
+            transition: background-color 0.3s;
+            border-bottom: 4px solid transparent;
+        }
+        .tab-button:hover {
+            background-color: #444;
+        }
+        .tab-button.active {
+            background-color: #fff;
+            color: #e53935;
+            border-bottom: 4px solid #e53935;
+        }
+
+        /* Conteúdo das Abas */
+        .tab-content {
+            display: none; /* Escondido por padrão */
+            padding: 40px;
+            animation: fadeIn 0.5s;
+        }
+        .tab-content.active {
+            display: block; /* Mostra o conteúdo ativo */
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Estrutura do Mapa Mental */
+        .mindmap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px; /* Reduzido o gap para acomodar o novo card */
+        }
+        .mindmap-center {
+            background: linear-gradient(145deg, #e53935, #b71c1c);
+            color: white;
+            padding: 30px 40px;
+            border-radius: 50%;
+            width: 200px;
+            height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(229, 57, 53, 0.4);
+            position: relative;
+        }
+        .mindmap-center i {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+        .mindmap-center h2 {
+            margin: 0;
+            font-size: 1.5em;
+            color: white;
+        }
+
+        /* Card de Introdução */
+        .intro-card {
+            width: 95%;
+            max-width: 800px;
+            background-color: #fafafa;
+            border-left: 7px solid #e53935;
+            border-radius: 10px;
+            padding: 20px 30px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        .intro-card h3 {
+            font-size: 1.5em;
+            color: #e53935;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+        .intro-card p {
+            font-size: 1.1em;
+            line-height: 1.6;
+            text-align: center;
+            margin: 0;
+        }
+
+        .mindmap-branches {
+            display: flex;
+            justify-content: center;
+            align-items: stretch; /* Faz os cards terem a mesma altura */
+            flex-wrap: wrap;
+            gap: 30px;
+            width: 100%;
+        }
+
+        /* Cards do Mapa Mental */
+        .card {
+            background-color: #f9f9f9;
+            border: 1px solid #e0e0e0;
+            border-left: 7px solid #212121;
+            border-radius: 10px;
+            padding: 25px;
+            flex-basis: 280px; /* Largura base do card */
+            flex-grow: 1;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        .card i {
+            font-size: 2.5em;
+            color: #e53935;
+            margin-bottom: 15px;
+        }
+        .card h3 {
+            font-size: 1.4em;
+            margin-top: 0;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        .card p {
+            font-size: 1em;
+            line-height: 1.6;
+            text-align: left;
+            flex-grow: 1; /* Faz o parágrafo ocupar o espaço disponível */
+        }
+        .card .example {
+            font-style: italic;
+            color: #555;
+            margin-top: 15px;
+            display: block;
+            background-color: #fff;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+
+        /* Rodapé */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #333333;
+            color: #ffffff;
+            font-size: 0.9em;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.8em; }
+            .tab-button { font-size: 1em; padding: 12px 10px; }
+            .tab-content { padding: 20px; }
+            .mindmap-center { width: 150px; height: 150px; }
+            .mindmap-center i { font-size: 2.5em; }
+            .mindmap-center h2 { font-size: 1.2em; }
+            .intro-card { padding: 20px; }
+            .intro-card h3 { font-size: 1.3em; }
+            .intro-card p { font-size: 1em; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="presentation-container">
+        <header>
+            <h1>SAFETY PARK ESTACIONAMENTOS</h1>
+        </header>
+
+        <nav class="nav-tabs">
+            <button class="tab-button active" data-tab="padronizacao" onclick="showTab('padronizacao')">
+                <i class="fas fa-sitemap"></i> Cultura de Padronização
+            </button>
+            <button class="tab-button" data-tab="lideranca" onclick="showTab('lideranca')">
+                <i class="fas fa-star"></i> As 5 Áreas do Líder
+            </button>
+        </nav>
+
+        <main>
+            <!-- ABA 1: PADRONIZAÇÃO -->
+            <div id="padronizacao" class="tab-content active">
+                <div class="mindmap">
+                    <div class="mindmap-center">
+                        <i class="fas fa-clipboard-check"></i>
+                        <h2>Padronização</h2>
+                    </div>
+
+                    <div class="intro-card">
+                        <h3>Nosso Ponto de Partida</h3>
+                        <p>Padronizar é criar os Procedimentos Operacionais Padrão (POP) como um manual claro para todos em nossas operações é a melhor prática. Ao definir as rotinas (tarefas) de cada posto de trabado, registrando desde o posicionamento as atribuições de cada função, estabelecendo os canais de comunicação eficientes (rádio, apps) e outros. Podemos construir um ambiente comum a todos, falando a mesma língua, sabendo exatamente o que fazer e quando fazer.</P> <P>=====> É O FOCO DESSE RESUMO AO SEU ENTENDIMENTO <=====</p>
+                    </div>
+
+                    <div class="mindmap-branches">
+                        <div class="card">
+                            <i class="fas fa-smile-beam"></i>
+                            <h3>Foco no Cliente</h3>
+                            <p>Os clientes precisam identificar que terão um atendimento rápido, Seguro, Confortável, Prático e de qualidade em qualquer unidade. Isso gera confiança e transformam eles em verdadeiros divulgadores de nossa marca.</p>
+                        </div>
+                        <div class="card">
+                            <i class="fas fa-users"></i>
+                            <h3>Para a Equipe</h3>
+                            <p>Fica claro o que fazer, diminuindo erros e estresse. Treinar um colega novo fica mais fácil e o trabalho se torna mais justo para todos.</p>
+                        </div>
+                        <div class="card">
+                            <i class="fas fa-building-shield"></i>
+                            <h3>Para a Empresa</h3>
+                            <p>A Safety Park se torna mais forte, com uma marca de qualidade. Isso garante o crescimento da empresa e das nossas oportunidades, como profissonais e pessoas.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA 2: LIDERANÇA -->
+            <div id="lideranca" class="tab-content">
+                 <div class="mindmap">
+                    <div class="mindmap-center">
+                        <i class="fas fa-user-shield"></i>
+                        <h2>Líder de Sucesso</h2>
+                    </div>
+                    <div class="mindmap-branches">
+                        <div class="card">
+                            <i class="fas fa-bullhorn"></i>
+                            <h3>1. Comunicação Clara</h3>
+                            <p>É a base de tudo. Garante que as informações da empresa (comunicação institucional) cheguem corretamente a todos e que a equipe se sinta ouvida através de feedbacks. Uma boa comunicação alinha o time e evita erros.</p>
+                            <span class="example"><strong>Exemplo:</strong> Começar o turno com 5 min de conversa, alinhando as tarefas do dia.</span>
+                        </div>
+                        <div class="card">
+                            <i class="fas fa-shoe-prints"></i>
+                            <h3>2. Liderar pelo Exemplo</h3>
+                            <p>Sua atitude inspira a equipe. Ao seguir os processos, você mostra que a cadeia de comando e as regras valem para todos, inclusive para a liderança. Isso gera respeito e fortalece a cultura do "fazer o certo".</p>
+                             <span class="example"><strong>Exemplo:</strong> Usar o uniforme impecável e tratar cada cliente com máxima cordialidade.</span>
+                        </div>
+                        <div class="card">
+                            <i class="fas fa-tasks"></i>
+                            <h3>3. Organização e Planejamento</h3>
+                            <p>Antecipar necessidades e organizar o trabalho para que tudo flua sem correria. Traz calma e segurança.</p>
+                            <span class="example"><strong>Exemplo:</strong> Verificar a escala e garantir que não faltará troco nos horários de pico.</span>
+                        </div>
+                        <div class="card">
+                            <i class="fas fa-lightbulb"></i>
+                            <h3>4. Resolução de Problemas</h3>
+                            <p>Manter a calma e focar na solução, usando os padrões como guia. Transforma um problema em bom serviço.</p>
+                            <span class="example"><strong>Exemplo:</strong> Cliente perdeu o ticket? Siga o padrão com calma e profissionalismo.</span>
+                        </div>
+                         <div class="card">
+                            <i class="fas fa-seedling"></i>
+                            <h3>5. Desenvolver a Equipe</h3>
+                            <p>Enxergar o potencial de cada um e ajudá-los a crescer. Um líder que treina cria uma equipe forte e leal.</p>
+                            <span class="example"><strong>Exemplo:</strong> Elogiar em público um ótimo atendimento feito por um membro da equipe.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>&copy; 2025 | SAFETY PARK ESTACIONAMENTOS - Todos os direitos reservados.</p>
+        </footer>
+    </div>
+
+    <script>
+        function showTab(tabId) {
+            // Esconde todos os conteúdos
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+
+            // Desativa todos os botões
+            const buttons = document.querySelectorAll('.tab-button');
+            buttons.forEach(button => button.classList.remove('active'));
+
+            // Mostra o conteúdo da aba clicada
+            document.getElementById(tabId).classList.add('active');
+
+            // Ativa o botão correspondente usando o atributo data-tab
+            document.querySelector(`.tab-button[data-tab='${tabId}']`).classList.add('active');
+        }
+    </script>
+
+</body>
+</html>
